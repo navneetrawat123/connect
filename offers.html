@@ -1,0 +1,22 @@
+<div class="box">
+    <h2>Order <?php echo $food; ?></h2>
+
+    <form method="post">
+        <input type="text" name="name" placeholder="Customer Name" required>
+
+        <input type="number" id="qty" name="qty" placeholder="Quantity" required onkeyup="calculateTotal()">
+
+        <input type="number" id="price" value="<?php echo $row['price']; ?>" hidden>
+
+        <select id="discount" onchange="calculateTotal()">
+            <option value="0">No Offer</option>
+            <option value="10">10% Off</option>
+            <option value="20">20% Off</option>
+            <option value="30">30% Off</option>
+        </select>
+
+        <p><b>Total Amount: ₹<span id="total">0</span></b></p>
+
+        <button name="place">Place Order</button>
+    </form>
+</div>
